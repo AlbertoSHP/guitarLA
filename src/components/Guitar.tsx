@@ -1,11 +1,14 @@
-import type { Guitar } from "../types";
+import type { Dispatch } from 'react'
+import type { Guitar } from '../types'
+import type { CartActions } from '../reducers/cartReducer'
 
 type GuitarProps = {
-    guitar: Guitar;
-    addToCart: (guitar: Guitar) => void;
+    guitar : Guitar, 
+    dispatch : Dispatch<CartActions>
 }
 
-export default function Guitar({guitar, addToCart}: GuitarProps) {
+export default function Guitar({guitar, dispatch} : GuitarProps) {
+
     const { name, image, description, price } = guitar
 
     return (
@@ -20,7 +23,7 @@ export default function Guitar({guitar, addToCart}: GuitarProps) {
                 <button 
                     type="button"
                     className="btn btn-dark w-100"
-                    onClick={() => addToCart(guitar)}
+                    onClick={() => dispatch({ type: 'add_to_cart', payload: { item: guitar } })}
                 >Add to Cart</button>
             </div>
         </div>
